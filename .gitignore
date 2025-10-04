@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+*.gz
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker volumes
+**/data/
+
+# IDE
+.vscode/
+.idea/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+build/
+*.zip
