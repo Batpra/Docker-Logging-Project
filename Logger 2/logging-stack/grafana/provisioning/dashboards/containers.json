@@ -1,0 +1,59 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Container Overview",
+    "tags": ["containers"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Backend Services",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count by (container) (rate({category=\"backend\"} |= \"\" [5m]))",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "links": [
+              {
+                "title": "View Logs",
+                "url": "/d/logs?var-container=${__field.labels.container}"
+              }
+            ]
+          }
+        },
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Frontend Services",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count by (container) (rate({category=\"frontend\"} |= \"\" [5m]))",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "links": [
+              {
+                "title": "View Logs",
+                "url": "/d/logs?var-container=${__field.labels.container}"
+              }
+            ]
+          }
+        },
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}

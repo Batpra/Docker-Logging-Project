@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  process-1-docker:
+    build: ./Process1Docker # Assuming your first Dockerfile is in an 'api' directory
+    container_name: process-1-docker
+    ports:
+      - '4000:3000'
+    labels:
+      - 'category=backend'
+      - 'service=api'
+      - 'profile=dev'
+      - 'environment=production'
+      - 'qa=some'
+    restart: unless-stopped
+
+  process-2-docker:
+    build: ./Process2Docker # Assuming your second Dockerfile is in a 'web' directory
+    container_name: process-2-docker
+    ports:
+      - '4001:3002'
+    labels:
+      - 'category=backend'
+      - 'service=web'
+      - 'profile=dev'
+      - 'environment=notproduction'
+    restart: unless-stopped
+
+  process-3-docker:
+    build: ./Process3Docker # Assuming your second Dockerfile is in a 'web' directory
+    container_name: process-3-docker
+    ports:
+      - '4055:3055'
+    labels:
+      - 'category=frontend'
+      - 'service=web'
+      - 'profile=dev'
+      - 'environment=notproduction'
+    restart: unless-stopped

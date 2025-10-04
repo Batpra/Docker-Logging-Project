@@ -1,0 +1,28 @@
+services:
+  volume-monitor:
+    build: .
+    container_name: volume-monitor
+    volumes:
+      - logging-stack_loki-data:/data # Mount Loki volume to /data
+    environment:
+      - MOUNT_POINT=/data
+      - THRESHOLD_MB=20
+      - CHECK_INTERVAL_MINUTES=1
+      - SCHEDULED_EXPORT_MINUTES=1
+      - MYSQL_HOST=host.docker.internal
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=toor
+      - MYSQL_DATABASE=loki_logs_db
+      - LOKI_URL=http://host.docker.internal:3100
+      - LOGS_FROM_HOURS=24
+    restart: unless-stopped
+    networks:
+      - logging
+
+volumes:
+  logging-stack_loki-data:
+    external: true
+
+networks:
+  logging:
+    driver: bridge
